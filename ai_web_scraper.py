@@ -4,7 +4,7 @@ import streamlit as st
 from langchain_ollama import OllamaLLM
 
 # Load AI Model
-llm = OllamaLLM(model="mistral")  # Change to "llama3" or another model if needed
+llm = OllamaLLM(model="mistral")  
 
 # Function to scrape a website
 def scrape_website(url):
@@ -21,7 +21,7 @@ def scrape_website(url):
         paragraphs = soup.find_all("p")
         text = " ".join([p.get_text() for p in paragraphs])
 
-        return text[:2000]  # Limit characters to avoid overloading AI
+        return text[:2000]  
     except Exception as e:
         return f"❌ Error: {str(e)}"
 
